@@ -1,0 +1,100 @@
+{
+  "name": "llm-security-glossary",
+  "displayName": "LLM Security Glossary",
+  "description": "Educational VS Code extension that surfaces OWASP GenAI security terminology definitions in context",
+  "version": "0.1.1",
+  "publisher": "secure-llm-education",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "keywords": [
+    "llm",
+    "security",
+    "owasp",
+    "prompt injection",
+    "ai safety",
+    "glossary"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "llmGlossary.lookupTerm",
+        "title": "LLM Glossary: Look Up Selected Term"
+      },
+      {
+        "command": "llmGlossary.showAllTerms",
+        "title": "LLM Glossary: Show All Terms"
+      },
+      {
+        "command": "llmGlossary.refreshGlossary",
+        "title": "LLM Glossary: Refresh Glossary Cache"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "llmGlossary.lookupTerm",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "llmGlossary.lookupTerm",
+        "key": "ctrl+shift+g",
+        "mac": "cmd+shift+g",
+        "when": "editorTextFocus && editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "LLM Security Glossary",
+      "properties": {
+        "llmGlossary.showRelatedTerms": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show related terms in definition pop-ups"
+        },
+        "llmGlossary.language": {
+          "type": "string",
+          "default": "en",
+          "enum": ["en", "zh"],
+          "enumDescriptions": ["English", "Chinese (Simplified)"],
+          "description": "Language for glossary definitions"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.10.0",
+    "@types/mocha": "^10.0.6",
+    "@typescript-eslint/eslint-plugin": "^6.13.0",
+    "@typescript-eslint/parser": "^6.13.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.55.0",
+    "mocha": "^10.2.0",
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/secure-llm-education/glossary-popup"
+  },
+  "license": "MIT"
+}

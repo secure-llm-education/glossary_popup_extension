@@ -1,0 +1,671 @@
+{
+  "version": "2.0.0",
+  "lastUpdated": "2025-01-18",
+  "source": "OWASP GenAI Security Glossary - https://genai.owasp.org/glossary/",
+  "statusLegend": {
+    "standard": "🔷 Standard - Through voting/approval process, this is the standard used with link provided",
+    "approved": "✅ Approved - Through voting/approval process with source used"
+  },
+  "terms": [
+    {
+      "id": "adversarial-attacks",
+      "term": "Adversarial Attacks",
+      "status": "standard",
+      "definition": "Deliberate attempt to manipulate or compromise the functionality of AI systems, particularly machine learning models. These attacks exploit vulnerabilities in AI systems to cause malfunctions, incorrect outputs, or unintended behaviors.",
+      "category": "Attack Techniques",
+      "relatedTerms": ["Prompt Injection", "Jailbreak", "Red Teaming"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "artificial-intelligence",
+      "term": "Artificial Intelligence (AI)",
+      "status": "approved",
+      "definition": "According to 15 U.S. Code § 9401, artificial intelligence is defined as 'a machine-based system that can, for a given set of human-defined objectives, make predictions, recommendations or decisions influencing real or virtual environments.'",
+      "category": "Core Concepts",
+      "relatedTerms": ["Machine Learning", "Deep Learning", "LLM"],
+      "externalLinks": [
+        {
+          "title": "Source: Cornell Law",
+          "url": "https://www.law.cornell.edu/wex/artificial_intelligence_(ai)"
+        }
+      ]
+    },
+    {
+      "id": "ai-cybersecurity-incident",
+      "term": "AI Cybersecurity Incident",
+      "status": "approved",
+      "definition": "An occurrence that actually or imminently jeopardizes, without lawful authority, the confidentiality, integrity, or availability of the AI system, any other system enabled and/or created by the AI system, or information stored on any of these systems.",
+      "category": "Security",
+      "relatedTerms": ["AI System", "Data Leakage", "Supply Chain Vulnerabilities"],
+      "externalLinks": [
+        {
+          "title": "Source: CISA",
+          "url": "https://www.cisa.gov/sites/default/files/2025-01/JCDC%20AI%20Playbook_1.pdf"
+        }
+      ]
+    },
+    {
+      "id": "ai-system",
+      "term": "AI System",
+      "status": "approved",
+      "definition": "Machine-based system that, for a given set of human-defined objectives, makes predictions, recommendations, or decisions that influence real or virtual environments. These AI systems use both machine- and human-based inputs to perceive environments, abstract those perceptions into models through automated analysis, and use model inference to provide options for information or action.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Artificial Intelligence", "Machine Learning", "LLM Agent"],
+      "externalLinks": [
+        {
+          "title": "Source: 15 U.S.C. 9401(3)",
+          "url": "https://uscode.house.gov/view.xhtml?req=(title:15%20section:9401%20edition:prelim)"
+        }
+      ]
+    },
+    {
+      "id": "chain-of-thought",
+      "term": "Chain of Thought (CoT)",
+      "status": "approved",
+      "definition": "Method for unlocking reasoning capabilities in large language models. By encouraging step-by-step thinking, CoT prompting allows models to perform complex reasoning tasks effectively without needing additional training data. The benefits are particularly pronounced in large models (e.g., models with over 100 billion parameters), which exhibit improved reasoning capacities as they follow these structured reasoning prompts.",
+      "category": "Techniques",
+      "relatedTerms": ["Prompt Engineering", "Few-Shot Learning", "LLM"],
+      "externalLinks": [
+        {
+          "title": "Source: Research Paper",
+          "url": "https://arxiv.org/abs/2201.11903"
+        }
+      ]
+    },
+    {
+      "id": "confabulation",
+      "term": "Confabulation",
+      "status": "approved",
+      "definition": "A term originating in psychiatry, where it is used to refer to a patient's tendency to create false narratives either with the intent to deceive, or because they actually believe what they are saying is true. This definition closely aligns to what LLMs do when they generate output that is not based on real-world input or information. An LLM may confabulate output for a variety of reasons. When they do, the resulting output may be false, nonsensical, offensive, dangerous, or contain references to things that do not exist. Using the term confabulation to refer to this behavior is preferred to the term hallucinate among AI scientists and researchers, as it avoids anthropomorphizing the underlying technology.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Hallucination", "Grounding", "RAG"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+        }
+      ]
+    },
+    {
+      "id": "prompt-injection",
+      "term": "Prompt Injection",
+      "status": "approved",
+      "definition": "A security vulnerability where an attacker manipulates LLM input to override system instructions or cause unintended behavior. This is ranked #1 in the OWASP Top 10 for LLM Applications. Attacks can be direct (user input) or indirect (external content). Layered defences including input validation, structured prompts, and output monitoring can reduce attack rates by 63-94%.",
+      "definition_zh": "一种安全漏洞，攻击者通过操纵LLM输入来覆盖系统指令或导致意外行为。这在OWASP LLM应用程序Top 10中排名第一。攻击可以是直接的（用户输入）或间接的（外部内容）。包括输入验证、结构化提示和输出监控在内的分层防御可以将攻击率降低63-94%。",
+      "category": "Vulnerabilities",
+      "owaspReference": "LLM01:2023 - Prompt Injection",
+      "relatedTerms": ["Jailbreak", "System Prompt", "Input Validation", "Indirect Injection"],
+      "externalLinks": [
+        {
+          "title": "OWASP LLM Top 10 - Prompt Injection",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    },
+    {
+      "id": "jailbreak",
+      "term": "Jailbreak",
+      "definition": "A technique used to bypass an LLM's built-in safety restrictions and content policies. Common methods include role-playing prompts (e.g., 'DAN - Do Anything Now'), hypothetical scenarios, and multi-step social engineering. Jailbreaks exploit the model's tendency to follow instructions and maintain character consistency.",
+      "definition_zh": "一种用于绕过LLM内置安全限制和内容策略的技术。常见方法包括角色扮演提示（如'DAN - 现在可以做任何事'）、假设场景和多步社会工程。越狱利用了模型遵循指令和保持角色一致性的倾向。",
+      "category": "Attack Techniques",
+      "owaspReference": "LLM01:2023 - Prompt Injection",
+      "relatedTerms": ["Prompt Injection", "Safety Alignment", "Content Policy"],
+      "externalLinks": [
+        {
+          "title": "Jailbreak Research Overview",
+          "url": "https://arxiv.org/abs/2307.15043"
+        }
+      ]
+    },
+    {
+      "id": "system-prompt",
+      "term": "System Prompt",
+      "definition": "The initial set of instructions given to an LLM that defines its behavior, personality, and constraints. System prompts are typically hidden from end users and contain sensitive configuration. Protecting system prompts from extraction is a key security concern, as leaked prompts can reveal business logic and enable more targeted attacks.",
+      "definition_zh": "给LLM的初始指令集，定义其行为、个性和约束。系统提示通常对最终用户隐藏，并包含敏感配置。保护系统提示不被提取是一个关键的安全问题，因为泄露的提示可能暴露业务逻辑并使攻击更有针对性。",
+      "category": "Core Concepts",
+      "relatedTerms": ["Prompt Injection", "Context Window", "Prompt Engineering"],
+      "externalLinks": [
+        {
+          "title": "OpenAI System Prompt Best Practices",
+          "url": "https://platform.openai.com/docs/guides/prompt-engineering"
+        }
+      ]
+    },
+    {
+      "id": "context-window",
+      "term": "Context Window",
+      "definition": "The maximum amount of text (measured in tokens) that an LLM can process in a single interaction. This includes both the input prompt and the generated output. Context window size is a security consideration because very long inputs can be used in 'context overflow' attacks to push important instructions out of the model's attention.",
+      "definition_zh": "LLM在单次交互中可以处理的最大文本量（以token计）。这包括输入提示和生成的输出。上下文窗口大小是一个安全考虑因素，因为非常长的输入可能被用于'上下文溢出'攻击，将重要指令推出模型的注意力范围。",
+      "category": "Core Concepts",
+      "relatedTerms": ["Token", "System Prompt", "Prompt Engineering"],
+      "externalLinks": []
+    },
+    {
+      "id": "data-leakage",
+      "term": "Data Leakage",
+      "definition": "The unintended exposure of sensitive information through LLM interactions. This can occur when models memorize and regurgitate training data, when system prompts are extracted, or when the model inadvertently reveals private information from its context. Data leakage is ranked #6 in the OWASP LLM Top 10.",
+      "definition_zh": "通过LLM交互意外暴露敏感信息。当模型记忆并重复训练数据、系统提示被提取或模型无意中从上下文泄露私人信息时，可能发生数据泄露。数据泄露在OWASP LLM Top 10中排名第6。",
+      "category": "Vulnerabilities",
+      "owaspReference": "LLM06:2023 - Sensitive Information Disclosure",
+      "relatedTerms": ["System Prompt", "PII", "Training Data"],
+      "externalLinks": [
+        {
+          "title": "OWASP LLM Top 10 - Sensitive Information Disclosure",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    },
+    {
+      "id": "excessive-agency",
+      "term": "Excessive Agency",
+      "definition": "A vulnerability where an LLM-powered system is given too much autonomy or access to perform actions. This violates the principle of least privilege. Examples include unrestricted API access, ability to execute code, or permission to modify data without human oversight. Ranked #8 in OWASP LLM Top 10.",
+      "definition_zh": "一种漏洞，LLM驱动的系统被赋予过多的自主权或执行操作的访问权限。这违反了最小权限原则。例子包括无限制的API访问、执行代码的能力或无需人工监督即可修改数据的权限。在OWASP LLM Top 10中排名第8。",
+      "category": "Vulnerabilities",
+      "owaspReference": "LLM08:2023 - Excessive Agency",
+      "relatedTerms": ["Least Privilege", "Human-in-the-Loop", "Guardrails"],
+      "externalLinks": [
+        {
+          "title": "OWASP LLM Top 10 - Excessive Agency",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    },
+    {
+      "id": "indirect-injection",
+      "term": "Indirect Injection",
+      "definition": "A form of prompt injection where malicious instructions are embedded in external content that the LLM processes, such as web pages, documents, or emails. When the LLM retrieves and processes this content, the hidden instructions can manipulate its behavior. This is particularly dangerous in RAG systems and web-browsing agents.",
+      "definition_zh": "一种提示注入形式，恶意指令嵌入在LLM处理的外部内容中，如网页、文档或电子邮件。当LLM检索并处理此内容时，隐藏的指令可以操纵其行为。这在RAG系统和网页浏览代理中特别危险。",
+      "category": "Attack Techniques",
+      "owaspReference": "LLM01:2023 - Prompt Injection",
+      "relatedTerms": ["Prompt Injection", "RAG", "Data Poisoning"],
+      "externalLinks": []
+    },
+    {
+      "id": "input-validation",
+      "term": "Input Validation",
+      "definition": "A defence technique that checks and sanitizes user input before it reaches the LLM. This includes filtering known malicious patterns, length limiting, character encoding, and content classification. OWASP recommends input validation as a primary defence layer against prompt injection attacks.",
+      "definition_zh": "一种防御技术，在用户输入到达LLM之前检查和清理它。包括过滤已知的恶意模式、长度限制、字符编码和内容分类。OWASP推荐输入验证作为防止提示注入攻击的主要防御层。",
+      "category": "Defences",
+      "relatedTerms": ["Prompt Injection", "Sanitization", "Layered Defence"],
+      "externalLinks": [
+        {
+          "title": "OWASP Input Validation Cheat Sheet",
+          "url": "https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html"
+        }
+      ]
+    },
+    {
+      "id": "rag",
+      "term": "RAG (Retrieval-Augmented Generation)",
+      "definition": "An architecture that enhances LLM responses by retrieving relevant information from external knowledge bases before generating output. While RAG improves accuracy and reduces hallucinations, it introduces security risks including indirect injection attacks through poisoned documents and data exfiltration through crafted queries.",
+      "definition_zh": "一种架构，通过在生成输出之前从外部知识库检索相关信息来增强LLM响应。虽然RAG提高了准确性并减少了幻觉，但它引入了安全风险，包括通过被污染的文档进行的间接注入攻击和通过精心设计的查询进行的数据外泄。",
+      "category": "Architecture",
+      "relatedTerms": ["Indirect Injection", "Vector Database", "Embedding"],
+      "externalLinks": []
+    },
+    {
+      "id": "guardrails",
+      "term": "Guardrails",
+      "definition": "Safety mechanisms that constrain LLM behavior to prevent harmful outputs or actions. Guardrails can be implemented at multiple levels: input filtering, output filtering, action restrictions, and monitoring. Examples include content moderation APIs, output validators, and rate limiting.",
+      "definition_zh": "约束LLM行为以防止有害输出或操作的安全机制。护栏可以在多个级别实现：输入过滤、输出过滤、操作限制和监控。例子包括内容审核API、输出验证器和速率限制。",
+      "category": "Defences",
+      "relatedTerms": ["Input Validation", "Output Monitoring", "Content Moderation"],
+      "externalLinks": [
+        {
+          "title": "NeMo Guardrails",
+          "url": "https://github.com/NVIDIA/NeMo-Guardrails"
+        }
+      ]
+    },
+    {
+      "id": "llm-guard",
+      "term": "LLM Guard",
+      "definition": "An open-source toolkit for securing LLM applications. It provides scanners for detecting prompt injection, sensitive data exposure, and other security risks. LLM Guard can be integrated as middleware to validate both inputs and outputs in production systems.",
+      "definition_zh": "一个用于保护LLM应用程序的开源工具包。它提供用于检测提示注入、敏感数据暴露和其他安全风险的扫描器。LLM Guard可以作为中间件集成，以验证生产系统中的输入和输出。",
+      "category": "Tools",
+      "relatedTerms": ["Guardrails", "Input Validation", "PII Detection"],
+      "externalLinks": [
+        {
+          "title": "LLM Guard GitHub",
+          "url": "https://github.com/laiyer-ai/llm-guard"
+        }
+      ]
+    },
+    {
+      "id": "token",
+      "term": "Token",
+      "definition": "The basic unit of text processing for LLMs. Text is split into tokens (roughly words or word-pieces) for processing. Token limits affect context window size and costs. Understanding tokenization is important for security because attackers may use unusual token boundaries to bypass filters.",
+      "definition_zh": "LLM文本处理的基本单位。文本被分割成token（大致是单词或词片）进行处理。Token限制影响上下文窗口大小和成本。理解分词对安全很重要，因为攻击者可能使用不寻常的token边界来绕过过滤器。",
+      "category": "Core Concepts",
+      "relatedTerms": ["Context Window", "Tokenizer", "BPE"],
+      "externalLinks": []
+    },
+    {
+      "id": "hallucination",
+      "term": "Hallucination",
+      "definition": "When an LLM generates information that is factually incorrect, fabricated, or not grounded in its input or training data. While primarily a reliability issue, hallucinations become a security concern when the model invents credentials, URLs, or code that could be maliciously exploited if trusted.",
+      "definition_zh": "当LLM生成事实上不正确、捏造或没有基于其输入或训练数据的信息时。虽然主要是可靠性问题，但当模型捏造凭据、URL或可能被恶意利用的代码时，幻觉就成为安全问题。",
+      "category": "Core Concepts",
+      "relatedTerms": ["Grounding", "RAG", "Fact Verification"],
+      "externalLinks": []
+    },
+    {
+      "id": "pii",
+      "term": "PII (Personally Identifiable Information)",
+      "definition": "Any data that can be used to identify an individual, such as names, addresses, social security numbers, or email addresses. LLM applications must be designed to detect and protect PII in both inputs and outputs to comply with privacy regulations and prevent data leakage.",
+      "definition_zh": "任何可用于识别个人的数据，如姓名、地址、社会安全号码或电子邮件地址。LLM应用程序必须设计为检测和保护输入和输出中的PII，以遵守隐私法规并防止数据泄露。",
+      "category": "Privacy",
+      "relatedTerms": ["Data Leakage", "GDPR", "Data Masking"],
+      "externalLinks": []
+    },
+    {
+      "id": "model-denial-of-service",
+      "term": "Model Denial of Service",
+      "definition": "An attack that aims to exhaust LLM resources or cause service degradation. This can be achieved through resource-intensive queries, context overflow attacks, or high-volume requests. Ranked #4 in OWASP LLM Top 10. Defences include rate limiting, input length restrictions, and query complexity analysis.",
+      "definition_zh": "一种旨在耗尽LLM资源或导致服务降级的攻击。这可以通过资源密集型查询、上下文溢出攻击或高容量请求来实现。在OWASP LLM Top 10中排名第4。防御措施包括速率限制、输入长度限制和查询复杂性分析。",
+      "category": "Vulnerabilities",
+      "owaspReference": "LLM04:2023 - Model Denial of Service",
+      "relatedTerms": ["Rate Limiting", "Context Window", "Resource Management"],
+      "externalLinks": [
+        {
+          "title": "OWASP LLM Top 10 - Model Denial of Service",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    },
+    {
+      "id": "supply-chain",
+      "term": "Supply Chain Vulnerabilities",
+      "status": "approved",
+      "definition": "Security risks arising from dependencies in the LLM ecosystem, including compromised training data, malicious model weights, poisoned plugins, or vulnerable third-party integrations. Ranked #5 in OWASP LLM Top 10. Mitigation requires vetting all components and maintaining software bills of materials.",
+      "definition_zh": "源于LLM生态系统依赖关系的安全风险，包括被篡改的训练数据、恶意模型权重、被污染的插件或有漏洞的第三方集成。在OWASP LLM Top 10中排名第5。缓解措施需要审查所有组件并维护软件物料清单。",
+      "category": "Vulnerabilities",
+      "owaspReference": "LLM05:2023 - Supply Chain Vulnerabilities",
+      "relatedTerms": ["Data Poisoning", "Model Provenance", "SBOM"],
+      "externalLinks": [
+        {
+          "title": "OWASP LLM Top 10 - Supply Chain",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/"
+        }
+      ]
+    },
+    {
+      "id": "data-augmentation",
+      "term": "Data Augmentation",
+      "status": "standard",
+      "definition": "In the process of artificially generating new data from existing data, primarily to train machine learning models. It involves creating modified copies of a dataset by making small changes to the original data, such as geometric transformations for images or word replacements for text.",
+      "category": "Techniques",
+      "relatedTerms": ["Fine-Tuning", "Training Data", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: MITRE",
+          "url": "https://www.mitre.org/sites/default/files/publications/se-guide-book-interactive.pdf"
+        }
+      ]
+    },
+    {
+      "id": "dataset-contamination",
+      "term": "Dataset Contamination",
+      "status": "approved",
+      "definition": "The unintended overlap between training data and evaluation datasets. It occurs when parts or characteristics of a test set leak into a training set, compromising the separation between the two datasets. Negative consequences include: potential amplification of biases in models, overestimation of generalization capabilities, misleading performance scores, and ethical concerns in critical applications. Different from Data Model Poisoning (LLM04) which describes intentionally manipulating the dataset.",
+      "category": "Vulnerabilities",
+      "relatedTerms": ["Data Poisoning", "Training Data", "Model Evaluation"],
+      "externalLinks": [
+        {
+          "title": "Source: Academic Paper",
+          "url": "https://xai.w.uib.no/files/2024/09/RecSys_2024-ROEGEN-Garigliotti.pdf"
+        }
+      ]
+    },
+    {
+      "id": "deep-learning",
+      "term": "Deep Learning",
+      "status": "standard",
+      "definition": "A subset of machine learning that employs neural networks with multiple layers to automatically learn hierarchical representations of data.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Machine Learning", "Neural Network", "Transformer"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://www.nist.gov/publications/recent-advances-and-applications-deep-learning-methods-materials-science"
+        }
+      ]
+    },
+    {
+      "id": "embeddings",
+      "term": "Embeddings",
+      "status": "approved",
+      "definition": "Numerical representations of data, typically in the form of vectors, that capture the relationships and features of the data in a lower-dimensional space. They are commonly used to encode high-dimensional or complex data, such as words, images, or graphs, into a form that machine learning models can more efficiently process.",
+      "category": "Core Concepts",
+      "relatedTerms": ["RAG", "Vector Database", "Semantic Search"],
+      "externalLinks": [
+        {
+          "title": "Source: IEEE Paper",
+          "url": "https://arxiv.org/abs/1206.5538"
+        }
+      ]
+    },
+    {
+      "id": "few-shot-learning",
+      "term": "Few-Shot Learning",
+      "status": "standard",
+      "definition": "Since LLMs are autoregressive predictors, their performance in applications can be improved by providing examples of the inputs and outputs expected for the application in the model's context that is prepended to the user query before evaluation by the LLM. This allows the model to more naturally complete the autoregressive tasks.",
+      "category": "Techniques",
+      "relatedTerms": ["One-Shot Learning", "Zero-Shot Learning", "Prompt Engineering"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "fine-tuning",
+      "term": "Fine-Tuning",
+      "status": "standard",
+      "definition": "Refers to the process of adapting a pre-trained model to perform specific tasks or to specialize in a particular domain. This phase follows the initial pre-training phase and involves training the model further on task-specific data. This is often a supervised learning task.",
+      "category": "Techniques",
+      "relatedTerms": ["Foundation Model", "Transfer Learning", "Supervised Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "foundation-model",
+      "term": "Foundation Model",
+      "status": "approved",
+      "definition": "Also known as large X model (LxM), is a machine learning or deep learning model that is trained on vast datasets so it can be applied across a wide range of use cases.",
+      "category": "Core Concepts",
+      "relatedTerms": ["LLM", "Fine-Tuning", "Transfer Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Foundation_model"
+        }
+      ]
+    },
+    {
+      "id": "generative",
+      "term": "Generative",
+      "status": "standard",
+      "definition": "Type of machine learning methods which learn from the data distribution and can generate new examples from distribution.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Generative Pre-Trained Transformer", "LLM", "Deep Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "gpt",
+      "term": "Generative Pre-Trained Transformer (GPT)",
+      "status": "standard",
+      "definition": "An artificial neural network based on the transformer architecture, pre-trained on large data sets of unlabelled text, and able to generate novel human-like content. Today, this is the predominant architecture for natural language processing tasks.",
+      "category": "Architecture",
+      "relatedTerms": ["Transformer", "LLM", "NLP"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "inference-engine",
+      "term": "Inference Engine",
+      "status": "approved",
+      "definition": "A component of the system that applies logical rules to the knowledge base to deduce new information.",
+      "category": "Architecture",
+      "relatedTerms": ["AI System", "LLM Agent", "Knowledge Base"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence"
+        }
+      ]
+    },
+    {
+      "id": "large-language-model",
+      "term": "Large Language Model (LLM)",
+      "status": "standard",
+      "definition": "A type of AI model that processes and generates human-like text. LLMs are specifically trained on large data sets of natural language to generate human like output.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Foundation Model", "Transformer", "NLP"],
+      "externalLinks": [
+        {
+          "title": "Source: Singapore AI Guide",
+          "url": "https://isomer-user-content.by.gov.sg/36/42140c27-030f-4bb9-b4c7-b543ad2ddad4/guidelines-on-securing-ai-systems_2024-10-15.pdf"
+        }
+      ]
+    },
+    {
+      "id": "llm-agent",
+      "term": "LLM Agent",
+      "status": "approved",
+      "definition": "An advanced AI system which uses Large Language Models (LLMs) to perform complex tasks, make decisions, and interact autonomously with users or other systems. LLM Agents typically consist of four main components: (1) An LLM core that processes language, (2) Planning ability to break down tasks, (3) Memory to retain information from past interactions, (4) Tool Use for integration with external applications and APIs.",
+      "category": "Architecture",
+      "relatedTerms": ["LLM", "Excessive Agency", "Tool Use"],
+      "externalLinks": []
+    },
+    {
+      "id": "machine-learning",
+      "term": "Machine Learning",
+      "status": "standard",
+      "definition": "A subset of AI that incorporates aspects of computer science, mathematics, and coding. Machine learning focuses on developing algorithms and models that can learn from data, and make predictions and decisions about new data.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Deep Learning", "Supervised Learning", "Unsupervised Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Singapore AI Guide",
+          "url": "https://isomer-user-content.by.gov.sg/36/42140c27-030f-4bb9-b4c7-b543ad2ddad4/guidelines-on-securing-ai-systems_2024-10-15.pdf"
+        }
+      ]
+    },
+    {
+      "id": "model-card",
+      "term": "Model Card",
+      "status": "standard",
+      "definition": "Short documents accompanying trained machine learning (ML) models that provide benchmarked evaluation in a variety of conditions, such as across different cultural, demographic, or phenotypic groups. Model cards also disclose the context in which models are intended to be used, details of the performance evaluation procedures, and other relevant information.",
+      "category": "Documentation",
+      "relatedTerms": ["Foundation Model", "Model Evaluation", "AI Governance"],
+      "externalLinks": [
+        {
+          "title": "Source: OECD",
+          "url": "https://oecd.ai/en/catalogue/tools/model-cards"
+        }
+      ]
+    },
+    {
+      "id": "nlp",
+      "term": "NLP (Natural Language Processing)",
+      "status": "standard",
+      "definition": "A subset of AI that enables computers to understand spoken and written human language. NLP enables features like text and speech recognition on devices.",
+      "category": "Core Concepts",
+      "relatedTerms": ["LLM", "Transformer", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Singapore AI Guide",
+          "url": "https://isomer-user-content.by.gov.sg/36/42140c27-030f-4bb9-b4c7-b543ad2ddad4/guidelines-on-securing-ai-systems_2024-10-15.pdf"
+        }
+      ]
+    },
+    {
+      "id": "one-shot-learning",
+      "term": "One-Shot Learning",
+      "status": "approved",
+      "definition": "A technique where a model is trained to recognize and categorize new objects or patterns after being exposed to just a single example. It leverages the idea that once a model has learned how to generalize features effectively, it can apply this knowledge to new instances with minimal data.",
+      "category": "Techniques",
+      "relatedTerms": ["Few-Shot Learning", "Zero-Shot Learning", "Transfer Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/one-shot-learning-in-machine-learning-1"
+        }
+      ]
+    },
+    {
+      "id": "reinforcement-learning",
+      "term": "Reinforcement Learning",
+      "status": "standard",
+      "definition": "Type of machine learning in which an agent interacts with the environment and learns to take actions which optimize a reward function.",
+      "category": "Techniques",
+      "relatedTerms": ["Machine Learning", "RLHF", "Reinforcement Learning Policy"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "reinforcement-learning-policy",
+      "term": "Reinforcement Learning Policy",
+      "status": "approved",
+      "definition": "A mapping from states to actions. It determines what action an agent should take when in a particular state of the environment. The primary goal of a policy is to maximize cumulative rewards over time. Types include: Deterministic Policy (agent always chooses same action for given state) and Stochastic Policy (agent selects actions with certain probabilities).",
+      "category": "Techniques",
+      "relatedTerms": ["Reinforcement Learning", "RLHF", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: GeeksforGeeks",
+          "url": "https://www.geeksforgeeks.org/what-is-a-policy-in-machine-learning/"
+        }
+      ]
+    },
+    {
+      "id": "red-teaming",
+      "term": "Red Teaming",
+      "status": "standard",
+      "definition": "A group of people authorized and organized to emulate a potential adversary's attack or exploitation capabilities against an enterprise's security posture. In AI discourse, red-teaming has come to mean something closer to penetration testing, where the model may be rapidly or continuously tested by evaluators under conditions other than normal operation.",
+      "category": "Security",
+      "relatedTerms": ["Adversarial Attacks", "Penetration Testing", "Jailbreak"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "self-supervised-learning",
+      "term": "Self-Supervised Learning (SSL)",
+      "status": "approved",
+      "definition": "A paradigm in machine learning where a model is trained on a task using the data itself to generate supervisory signals, rather than relying on externally-provided labels. Self-supervised learning more closely imitates the way humans learn to classify objects.",
+      "category": "Techniques",
+      "relatedTerms": ["Supervised Learning", "Unsupervised Learning", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Self-supervised_learning"
+        }
+      ]
+    },
+    {
+      "id": "sentient-ai",
+      "term": "Sentient AI",
+      "status": "approved",
+      "definition": "Artificial consciousness also known as machine consciousness, synthetic consciousness or digital consciousness is the consciousness hypothesized to be possible in artificial intelligence.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Artificial Intelligence", "Turing Test"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Artificial_consciousness"
+        }
+      ]
+    },
+    {
+      "id": "supervised-learning",
+      "term": "Supervised Learning",
+      "status": "standard",
+      "definition": "Type of machine learning methods based on labeled data.",
+      "category": "Techniques",
+      "relatedTerms": ["Unsupervised Learning", "Machine Learning", "Fine-Tuning"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "transformer",
+      "term": "Transformer",
+      "status": "approved",
+      "definition": "A type of deep learning architecture that exploits a multi-head attention mechanism. Transformers address some of the limitations of long short-term memory, and became widely used in natural language processing, although it can also process other types of data such as images in the case of vision transformers.",
+      "category": "Architecture",
+      "relatedTerms": ["GPT", "Deep Learning", "Attention Mechanism"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence"
+        }
+      ]
+    },
+    {
+      "id": "transfer-learning",
+      "term": "Transfer Learning",
+      "status": "approved",
+      "definition": "A machine learning technique in which knowledge learned from a task is reused in order to boost performance on a related task. For example, for image classification, knowledge gained while learning to recognize cars could be applied when trying to recognize trucks.",
+      "category": "Techniques",
+      "relatedTerms": ["Fine-Tuning", "Foundation Model", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence"
+        }
+      ]
+    },
+    {
+      "id": "turing-test",
+      "term": "Turing Test",
+      "status": "approved",
+      "definition": "A test of a machine's ability to exhibit intelligent behaviour equivalent to, or indistinguishable from, that of a human, developed by Alan Turing in 1950.",
+      "category": "Core Concepts",
+      "relatedTerms": ["Artificial Intelligence", "Sentient AI"],
+      "externalLinks": [
+        {
+          "title": "Source: Wikipedia",
+          "url": "https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence"
+        }
+      ]
+    },
+    {
+      "id": "unsupervised-learning",
+      "term": "Unsupervised Learning",
+      "status": "standard",
+      "definition": "Type of machine learning methods based on unlabeled data.",
+      "category": "Techniques",
+      "relatedTerms": ["Supervised Learning", "Self-Supervised Learning", "Machine Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: NIST",
+          "url": "https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2023.pdf"
+        }
+      ]
+    },
+    {
+      "id": "zero-shot-learning",
+      "term": "Zero-Shot Learning (ZSL)",
+      "status": "approved",
+      "definition": "A problem setup in deep learning where, at test time, a learner observes samples from classes which were not observed during training, and needs to predict the class that they belong to.",
+      "category": "Techniques",
+      "relatedTerms": ["One-Shot Learning", "Few-Shot Learning", "Transfer Learning"],
+      "externalLinks": [
+        {
+          "title": "Source: Academic Paper",
+          "url": "https://www.academia.edu/107407096/Zero_Shot_Learning"
+        }
+      ]
+    }
+  ]
+}
